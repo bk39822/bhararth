@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Keerthiga 🎉</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Segoe UI', sans-serif;
+  text-align:center;
+  background: linear-gradient(-45deg,#ff9a9e,#fad0c4,#fbc2eb,#a6c1ee);
+  background-size:400% 400%;
+  animation:gradientBG 10s ease infinite;
+  overflow:hidden;
+  color:white;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  position:relative;
+}
+
+@keyframes gradientBG{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+.container{z-index:2;}
+
+h1{
+  font-size:36px;
+  text-shadow:0 0 15px rgba(0,0,0,0.6);
+}
+
+.profile img{
+  width:240px;
+  border-radius:20px;
+  margin:20px 0;
+  box-shadow:0 15px 30px rgba(0,0,0,0.4);
+}
+
+button{
+  padding:12px 28px;
+  font-size:18px;
+  border:none;
+  border-radius:25px;
+  background:#ff4081;
+  color:white;
+  cursor:pointer;
+}
+
+#gameArea{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  display:none;
+  z-index:3;
+}
+
+.heart{
+  position:absolute;
+  font-size:30px;
+  cursor:pointer;
+  animation:fall linear;
+}
+
+.scoreBoard{
+  position:absolute;
+  top:20px;
+  left:20px;
+  font-size:22px;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🎉 Happy Birthday Keerthiga 🎂</h1>
+
+  <div class="profile">
+    <img src="keerthiga.png">
+  </div>
+
+  <button onclick="startGame()">Surprise 🎁</button>
+</div>
+
+<div id="gameArea">
+  <div class="scoreBoard">Score: <span id="score">0</span></div>
+</div>
+
+<script>
+
+let score = 0;
+let gameInterval;
+
+function startGame(){
+  document.getElementById("gameArea").style.display="block";
+  score = 0;
+  document.getElementById("score").innerText = score;
+
+  gameInterval = setInterval(createHeart,600);
+
+  setTimeout(()=>{
+    clearInterval(gameInterval);
+    endGame();
+  },15000);
+}
+
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖";
+
+  heart.style.left = Math.random()*90 + "vw";
+  heart.style.top = "-30px";
+
+  let fallSpeed = Math.random()*3 + 2;
+
+  let fall = setInterval(()=>{
+    heart.style.top = (heart.offsetTop + fallSpeed) + "px";
+
+    if(heart.offsetTop > window.innerHeight){
+      heart.remove();
+      clearInterval(fall);
+    }
+  },20);
+
+  heart.onclick = function(){
+    score++;
+    document.getElementById("score").innerText = score;
+    heart.remove();
+    clearInterval(fall);
+  };
+
+  document.getElementById("gameArea").appendChild(heart);
+}
+
+function endGame(){
+  document.getElementById("gameArea").style.display="none";
+
+  if(score >= 12){
+    alert("💖 Amazing Keerthiga! You caught my heart completely! 🎉💌");
+  }else{
+    alert("So close 😄 Try again and catch more hearts!");
+  }
+}
+
+</script>
+
+</body>
+</html>
